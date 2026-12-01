@@ -1,1 +1,1 @@
-{"edges":[],"nodes":[{"id":"note-posthog-handbook","kind":"note","title":"PostHog 的公司手册","url":"/notes/posthog-handbook/"}],"schemaVersion":1}
+{"edges":[{"source":"note-duan-yongping-business-wisdom","target":"note-posthog-handbook"},{"source":"note-posthog-handbook","target":"note-duan-yongping-business-wisdom"}],"nodes":[{"id":"note-duan-yongping-business-wisdom","kind":"note","title":"段永平的 10 条商业智慧","url":"/notes/duan-yongping-business-wisdom/"},{"id":"note-posthog-handbook","kind":"note","title":"PostHog 的公司手册","url":"/notes/posthog-handbook/"}],"schemaVersion":1}

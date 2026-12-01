@@ -1,1 +1,1 @@
-{"edges":[],"nodes":[{"id":"note-design-principles","kind":"note","title":"设计准则（迪特·拉姆斯）","url":"/notes/design-principles/"}],"schemaVersion":1}
+{"edges":[{"source":"note-typography-and-visual-design","target":"note-design-principles"}],"nodes":[{"id":"note-design-principles","kind":"note","title":"设计准则（迪特·拉姆斯）","url":"/notes/design-principles/"},{"id":"note-typography-and-visual-design","kind":"moc","title":"字体与视觉设计","url":"/notes/typography-and-visual-design/"}],"schemaVersion":1}

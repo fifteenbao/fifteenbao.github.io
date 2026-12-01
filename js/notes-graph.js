@@ -1,16 +1,11 @@
 (() => {
   document.querySelectorAll('[data-notes-graph]:not([data-ready])').forEach(box=>{
     box.dataset.ready='true';
-    const status=box.querySelector('.graph-status'),canvas=box.querySelector('.notes-graph-canvas'),list=box.querySelector('.graph-node-list'),retry=box.querySelector('[data-retry]');
+    const status=box.querySelector('.graph-status'),canvas=box.querySelector('.notes-graph-canvas'),retry=box.querySelector('[data-retry]');
     let simulation,observer,svg,zoom,data;
-    const text=(tag,value)=>{const e=document.createElement(tag);e.textContent=value;return e;};
     function choose(n){
       const incoming=data.edges.filter(e=>(e.target.id||e.target)===n.id).map(e=>e.source.id||e.source),outgoing=data.edges.filter(e=>(e.source.id||e.source)===n.id).map(e=>e.target.id||e.target);
       if(svg){const adjacent=new Set([n.id,...incoming,...outgoing]);svg.selectAll('.graph-node').attr('opacity',d=>adjacent.has(d.id)?1:.24).classed('is-hovered',d=>d.id===n.id);svg.selectAll('.graph-link').attr('opacity',d=>(d.source.id===n.id||d.target.id===n.id)?1:.12).classed('is-active',d=>d.source.id===n.id||d.target.id===n.id);}
-    }
-    function populate(){
-      list.replaceChildren();
-      for(const n of data.nodes){const li=document.createElement('li'),a=text('a',n.title);a.href=n.url;li.append(a);list.append(li);}
     }
     function clearHover(){
       if(!svg)return;
@@ -20,7 +15,8 @@
     function render(){
       canvas.replaceChildren();const d3=window.d3;if(!d3)throw Error('D3 unavailable');
       const w=Math.max(canvas.clientWidth,280),h=canvas.clientHeight||380,nodes=data.nodes.map(n=>({...n})),links=data.edges.map(e=>({...e}));
-      const full=box.closest('.notes-fullscreen')!==null,compact=full&&nodes.length<=60;
+      const full=box.closest('.notes-fullscreen')!==null;
+      const avoidLabelOverlap=nodes.length<=60,compact=full&&avoidLabelOverlap;
       const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       svg=d3.select(canvas).append('svg').attr('viewBox',`0 0 ${w} ${h}`).attr('role','group').attr('aria-label','可打开阅读的笔记链接');const g=svg.append('g');
       const markerId='notes-arrow-'+Math.random().toString(36).slice(2);
@@ -38,8 +34,6 @@
       node.append('text').attr('class','graph-label').attr('x',11).attr('dy',4).text(n=>n.title);
       simulation=d3.forceSimulation(nodes).force('link',d3.forceLink(links).id(n=>n.id).distance(100)).force('charge',d3.forceManyBody().strength(-130)).force('center',d3.forceCenter(w/2,h/2)).force('collide',d3.forceCollide(25)).stop();
       if(compact){
-        // Measure each fixed hit/label box once, before the bounded layout pass.
-        node.each(function(n){const b=this.getBBox();n.labelBox={left:b.x-6,right:b.x+b.width+6,top:b.y-4,bottom:b.y+b.height+4};});
         // Use actual reference components as gentle anchors, not subject categories.
         const adjacent=new Map(nodes.map(n=>[n.id,[]])),seen=new Set(),components=[];
         for(const link of links){adjacent.get(link.source.id).push(link.target.id);adjacent.get(link.target.id).push(link.source.id);}
@@ -60,7 +54,10 @@
           group.forEach((n,j)=>{const angle=-Math.PI/2+j*2*Math.PI/group.length,radius=group.length>1?48:0;n.anchorX=x;n.anchorY=y;n.x=x+Math.cos(angle)*radius;n.y=y+Math.sin(angle)*radius;n.vx=n.vy=0;});
         });
         simulation.force('x',d3.forceX(n=>n.anchorX).strength(.18)).force('y',d3.forceY(n=>n.anchorY).strength(.22));
-        // Small graphs can avoid text overlap without shrinking labels to fit.
+      }
+      if(avoidLabelOverlap){
+        // Measure each hit area and label once for both types of small graph.
+        node.each(function(n){const b=this.getBBox();n.labelBox={left:b.x-6,right:b.x+b.width+6,top:b.y-4,bottom:b.y+b.height+4};});
         simulation.force('labels',()=>{
           for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
             const a=nodes[i],b=nodes[j],ax=a.x+a.vx,ay=a.y+a.vy,bx=b.x+b.vx,by=b.y+b.vy;
@@ -86,15 +83,15 @@
         .on('drag',(event,n)=>{if(Math.hypot(event.x-n.dragOrigin.x,event.y-n.dragOrigin.y)>6)n.moved=true;n.fx=event.x;n.fy=event.y;n.x=event.x;n.y=event.y;tick();})
         .on('end',(event,n)=>{n.fx=null;n.fy=null;if(event.sourceEvent.type==='touchend'&&!n.moved)window.location.assign(n.url);}));
       box.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>svg.call(zoom.scaleBy,b.dataset.zoom==='in'?1.3:1/1.3));
-      box.querySelector('[data-reset]').onclick=()=>{svg.call(zoom.transform,initialView);clearHover();populate();};
+      box.querySelector('[data-reset]').onclick=()=>{svg.call(zoom.transform,initialView);clearHover();};
       observer?.disconnect();observer=new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)simulation.stop();});observer.observe(canvas);
       box.dataset.motion=reduced?'reduced':'bounded';box.dataset.simulation='stopped';
     }
     async function load(){status.textContent='正在加载公开知识网络…';retry.hidden=true;simulation?.stop();observer?.disconnect();try{
       const response=await fetch(box.dataset.source);if(!response.ok)throw Error();data=await response.json();
-      status.textContent=`${data.nodes.length} 篇笔记 · ${data.edges.length} 处引用`;populate();
+      status.textContent=`${data.nodes.length} 篇笔记 · ${data.edges.length} 处引用`;
       if(!data.nodes.length){canvas.hidden=true;status.textContent='还没有公开笔记，知识网络将在这里慢慢生长。';return;}
-      if(data.nodes.length>500||data.edges.length>2000){canvas.hidden=true;status.textContent+='；数量超过图谱显示预算，请通过下方笔记列表阅读。';return;}
+      if(data.nodes.length>500||data.edges.length>2000){canvas.hidden=true;status.textContent+='；数量超过图谱显示上限。';return;}
       canvas.hidden=false;render();if(box.dataset.center)choose(data.nodes.find(n=>n.id===box.dataset.center));box.dataset.loaded='true';
     }catch{canvas.replaceChildren();status.textContent='图谱暂时无法加载，正文与阅读链接仍可使用。';retry.hidden=false;}}
     retry.onclick=load;window.addEventListener('pagehide',()=>{simulation?.stop();observer?.disconnect();});load();

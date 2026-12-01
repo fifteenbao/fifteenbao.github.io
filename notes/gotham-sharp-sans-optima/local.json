@@ -1,1 +1,1 @@
-{"edges":[],"nodes":[{"id":"note-gotham-sharp-sans-optima","kind":"note","title":"Gotham｜Sharp Sans｜Optima 字体的背后","url":"/notes/gotham-sharp-sans-optima/"}],"schemaVersion":1}
+{"edges":[{"source":"note-typography-and-visual-design","target":"note-gotham-sharp-sans-optima"}],"nodes":[{"id":"note-gotham-sharp-sans-optima","kind":"note","title":"Gotham｜Sharp Sans｜Optima 字体的背后","url":"/notes/gotham-sharp-sans-optima/"},{"id":"note-typography-and-visual-design","kind":"moc","title":"字体与视觉设计","url":"/notes/typography-and-visual-design/"}],"schemaVersion":1}

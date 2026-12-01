@@ -46,8 +46,6 @@
   
   <link rel="preload stylesheet" as="style" href="/css/site.min.css" />
   
-  <link rel="stylesheet" href="/css/notes.css">
-  
   
   
 
@@ -109,9 +107,9 @@
     <nav class="header-links" id="site-navigation" aria-label="主导航">
       
       
-      <a href="/post/">Blog</a>
+      <a href="/post/" aria-current="page">Blog</a>
       
-      <a href="/notes/" aria-current="page">Notes</a>
+      <a href="/notes/">Notes</a>
       
       <a href="/lab/">Lab</a>
       
@@ -132,17 +130,24 @@
     <main
       class="prose prose-neutral relative dark:prose-invert"
     >
-      <div class="article-container notes-article">
-<article class="article-content">
-<header class="mb-12">
+      
+
+<div class="article-container">
+  <article class="article-content">
+    <header class="mb-12">
       <h1 class="!my-0 pb-3 page-title font-semibold leading-tight">猴与机器人的修行之路</h1>
 
       
       <div class="type-xs antialiased opacity-60">
         
-        首次公开 <time datetime="2026-10-26T00:00:00&#43;08:00">2026年10月26日</time>
+        
+        <time>2026年10月26日</time>
+        
+        
+        
+        
         <span class="mx-1">&middot;</span>
-        更新于 <time datetime="2026-11-19T00:00:00&#43;08:00">2026年11月19日</time>
+        <span>fifteenbao</span>
         
         
       </div>
@@ -153,6 +158,7 @@
     </header>
 
 
+    
     <aside class="toc-sidebar" aria-label="文章目录">
       <details class="toc-wrapper" open>
         <summary class="toc-header">
@@ -169,7 +175,7 @@
     </li>
     <li><a href="#五次突破映射到-onemodel-模型技术架构">五次突破映射到 OneModel 模型技术架构</a></li>
     <li><a href="#前额叶纹状体的命名">「前额叶—纹状体」的命名</a></li>
-    <li><a href="#机器人的修行之路rl智能系统">机器人的修行之路，RL智能系统</a>
+    <li><a href="#机器人的修行之路---如何苦集灭谛">机器人的修行之路 - 如何苦集灭谛？</a>
       <ul>
         <li><a href="#用八正道构建强化学习的奖励函数设计框架">用八正道构建强化学习的奖励函数设计框架</a></li>
         <li><a href="#案例用八正道设计机械臂的奖励系统">案例：用八正道设计机械臂的奖励系统</a></li>
@@ -182,7 +188,8 @@
     </aside>
     
 
-<section><blockquote>
+
+    <section><blockquote>
 <p>注：本篇文章纯属个人脑洞，仅供娱乐。</p>
 </blockquote>
 <p>最近双十一新买了一条可以放手机的运动裤，终于在跑步的时候可以听一些播客了。偶然在 <a href="https://youzhiyouxing.cn/materials/2250">《无人知晓》</a> 播客上听到了 Bennett 将大脑演化概括为五次关键突破 的理论，还专门兴致勃勃定制了一个针对不同脑区的锻炼计划（虽然也没锻炼）。今天在看卧安的具身模型 <a href="https://www.onerobot.com/cn/OneModel">OneModel 1.7 FrontoStria-RL</a> 的介绍，突然感觉这名字 <strong>FrontoStria（前额叶-纹状体）</strong> 和猴的进化史也没啥区别？</p>
@@ -251,7 +258,7 @@
 <p>例如，一条鱼第一次经过某条路线时获得了食物。
 之后再次遇到类似环境，它更倾向于选择这条路线。
 反过来，如果某个行动反复带来危险，它就会降低再次采取该行动的概率。</p>
-<p><mark>多巴胺系统与奖励预测误差密切相关</mark>。类似于巴普洛夫的狗，听到敲盆声会流口水。</p>
+<p>多巴胺系统与奖励预测误差密切相关。类似于巴普洛夫的狗，听到敲盆声会流口水。</p>
 <p>例如：预期能够获得食物，但最终没有获得。这种预期与实际结果之间的差异，可以成为更新行为策略的学习信号。</p>
 <p>这也暗示了一下 OneModel 1.7 FrontoStria-RL 这个名字的主要工作空间，后面会详细编一下。bty，“RL”的全称 Reinforcement Learning 强化学习。</p>
 <h4 id="-simulating从真实试错到脑中预演">③ Simulating：从真实试错到脑中预演</h4>
@@ -363,7 +370,7 @@
 </code></pre><p>OneModel 官方将这一思想转化为高层环境理解、技能调度、动作策略及强化学习之间的潜在连接。它称之为 Latent Frontostriatal Policy Loop。</p>
 <p>如何让大脑的多巴胺与结果之间建立相关性，设置强化学习的「奖励函数」就显得尤为重要了。
 那么如何写这种奖励函数呢？就进入到脑洞时刻「机器人的修行之路」,如何获得「涅槃」？</p>
-<h2 id="机器人的修行之路rl智能系统">机器人的修行之路，RL智能系统</h2>
+<h2 id="机器人的修行之路---如何苦集灭谛">机器人的修行之路 - 如何苦集灭谛？</h2>
 <p>脑洞的起源来自于最近听到的佛经相关四圣谛（苦集灭谛）的内容，然后觉得和做产品是一个思路发现问题、整理问题、解决问题、开花结果。最近时不时就混搭测试一下。</p>
 <blockquote>
 <p>以下内容为从ChatGPT摘抄整理的脑洞扩展</p>
@@ -396,7 +403,7 @@
 			</tr>
 	</tbody>
 </table>
-<p>这里还有个相关的问题：当机器人越来越能自主行动，人怎样继续掌握方向？关于意图、决策权与否决权，可以接着看 <a href="/notes/sense-of-agency/" data-note-ref="note-sense-of-agency">人机协作中的主动控制感</a>。</p>
+<p>这里还有个相关的问题：当机器人越来越能自主行动，人怎样继续掌握方向？关于意图、决策权与否决权，可以接着看 <a href="/notes/sense-of-agency/">人机协作中的主动控制感</a>。</p>
 <h3 id="用八正道构建强化学习的奖励函数设计框架">用八正道构建强化学习的奖励函数设计框架</h3>
 <p>八正道与奖励函数设计的对应关系</p>
 <table>
@@ -529,25 +536,45 @@ Reward Function：任务奖励
 <p>蛮奇妙的，可能世界很多东西不是创造的，而是被发现的，主打套上模版又是一个新故事😅</p>
 </section>
 
-<div class="notes-connections not-prose">
-<section aria-labelledby="outgoing-title"><h2 id="outgoing-title">引用的笔记</h2><ul data-outgoing><li><a href="/notes/sense-of-agency/">人机协作中的主动控制感</a></li></ul></section>
-<section aria-labelledby="backlinks-title"><h2 id="backlinks-title">被以下笔记引用</h2><ul data-backlinks><li>还没有其他公开笔记引用这里。</li></ul></section>
-</div>
-<section class="notes-graph not-prose" data-notes-graph data-source="/notes/monkey-and-robot/local.json" data-center="note-monkey-and-robot" aria-label="局部知识图谱">
-<h2>局部图谱</h2>
-<p class="graph-status" role="status">图谱正在准备中…</p>
-<div class="notes-graph-tools"><div class="notes-graph-buttons"><button type="button" data-zoom="in" aria-label="放大图谱" title="放大"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-zoom="out" aria-label="缩小图谱" title="缩小"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button type="button" data-reset aria-label="重置图谱视图" title="重置视图"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button type="button" data-retry hidden>重试</button></div></div>
-<p class="graph-hint">点击节点阅读笔记，拖动节点调整位置。</p>
-<div class="notes-graph-canvas" role="group" aria-label="笔记引用关系图谱，每个节点都是可打开的笔记链接"></div>
-<ul class="graph-node-list" aria-label="图谱笔记"></ul>
-<noscript class="graph-fallback"><p>启用 JavaScript 可查看图谱。全部笔记：</p><ul><li><a href="/notes/monkey-and-robot/">猴与机器人的修行之路</a></li><li><a href="/notes/cocktail-basics/">调酒入门：认识六大基酒</a></li><li><a href="/notes/sense-of-agency/">人机协作中的主动控制感</a></li><li><a href="/notes/cmf/">CMF 笔记</a></li><li><a href="/notes/posthog-handbook/">PostHog 的公司手册</a></li><li><a href="/notes/duan-yongping-business-wisdom/">段永平的 10 条商业智慧</a></li><li><a href="/notes/gotham-sharp-sans-optima/">Gotham｜Sharp Sans｜Optima 字体的背后</a></li><li><a href="/notes/drinks/">喝什么？</a></li><li><a href="/notes/variable-fonts/">可变字体</a></li><li><a href="/notes/typography-introduction/">字体设计入门</a></li><li><a href="/notes/design-principles/">设计准则（迪特·拉姆斯）</a></li></ul></noscript>
-</section>
-<script defer src="/vendor/d3.v7.min.js"></script><script defer src="/js/notes-graph.js"></script>
+    
+    
+    
+    
+    <nav class="post-navigation" aria-label="文章翻页">
+      
+      <a class="post-nav-link post-nav-previous surface-panel" href="https://fifteenbao.com/post/zi-in-clothing-words/" rel="prev">
+        <span class="post-nav-direction"><span class="post-nav-arrow" aria-hidden="true">←</span> 上一篇</span>
+        <span class="post-nav-title">裤子、袜子都有 子，「子」到底是嘛意思？</span>
+      </a>
+      
+      
+      <a class="post-nav-link post-nav-next surface-panel" href="https://fifteenbao.com/post/20261018%E4%BD%9B%E5%B1%B1%E7%A6%85%E5%9F%8E%E4%B8%80%E6%97%A5%E6%B8%B8/" rel="next">
+        <span class="post-nav-direction">下一篇 <span class="post-nav-arrow" aria-hidden="true">→</span></span>
+        <span class="post-nav-title">佛山禅城一日游</span>
+      </a>
+      
+    </nav>
+    
+    
 
-</article>
+    
+    
+
+    
+    
+
+    
+
+    
+  </article>
 </div>
+
 
 <script defer src="/js/article-toc.min.af075623741f31973074fa473c4008620dd852750de1c369021fb32cfcb40699.js"></script>
+
+<script defer src="/js/article-tables.min.6966e8c3e48f4f0d12d9e7da3e7b4fe3a353bb8a158d773f032d4c68804890f4.js"></script>
+
+
 
     </main>
     <footer class="site-footer">
