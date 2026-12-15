@@ -1,0 +1,15 @@
+# fifteenbao
+
+> Bao 的中文个人网站，记录生活、设计思考和技术实践。Bao 曾在扫地机器人公司从事产品工作。
+
+## 内容
+
+- [生活](https://fifteenbao.com/categories/生活/): 游记、日常和植物养护。
+- [思考](https://fifteenbao.com/categories/思考/): 对设计、产品和保持好奇心的思考。
+- [实践](https://fifteenbao.com/categories/实践/): LLM 工具、AI Agents 和人与智能体协作的实际项目。
+
+## 入口
+
+- [全部文章](https://fifteenbao.com/post/)
+- [个人档案](https://fifteenbao.com/profile/)
+- [RSS](https://fifteenbao.com/index.xml)
