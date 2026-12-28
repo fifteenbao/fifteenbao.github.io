@@ -27,7 +27,14 @@
     
   
   
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cluqcEgbt36b5gn/NnEFYjYI4xRWACPecb84A5&#43;I4XI=' &#39;sha256-0qsQn0KzshUJZ5AtDyqf&#43;jmbhErSCicEj7eDaea2vlk=&#39; https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; frame-src https:; connect-src 'self' ws: https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://cloudflareinsights.com https://static.cloudflareinsights.com; object-src 'none'; base-uri 'self'">
+  
+  
+    
+    
+      
+    
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cluqcEgbt36b5gn/NnEFYjYI4xRWACPecb84A5&#43;I4XI=' &#39;sha256-0qsQn0KzshUJZ5AtDyqf&#43;jmbhErSCicEj7eDaea2vlk=&#39; https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; media-src 'self' https://cdn.jsdelivr.net/gh/fifteenbao/picx-images-hosting@master/; frame-src https:; connect-src 'self' ws: https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://cloudflareinsights.com https://static.cloudflareinsights.com; object-src 'none'; base-uri 'self'">
   <script>(function(){var e,t,n,s=document.documentElement;try{e=localStorage.getItem("theme"),e!=="dark"&&e!=="light"&&(t=localStorage.getItem("dark"),e=t==="true"?"dark":t==="false"?"light":null)}catch{}n=e||"dark",s.dataset.theme=n,s.classList.toggle("dark",n==="dark")})()</script>
   
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-4BYTD0RBTY"></script>
@@ -45,7 +52,7 @@
   
   
   
-  <link rel="preload stylesheet" as="style" href="/css/site.min.80852fd1c98cf8aabc09edf4c73bf81d7fbe2546a230f050f617ded761236249.css" />
+  <link rel="preload stylesheet" as="style" href="/css/site.min.91476753902264f5d3c0347a84fbcb92a262e9357baa7ff8e8344294ea6bb634.css" />
   
   
 
@@ -93,7 +100,9 @@
     <nav class="header-links" id="site-navigation" aria-label="主导航">
       
       
+      
       <a href="/categories/">分类</a>
+      
       
       <a href="https://bot.fifteenbao.com/" target="_blank" rel="noopener">Lab</a>
       
@@ -194,9 +203,9 @@ hugo new content content/post/test.md  //新建文章
     
     <nav class="post-navigation" aria-label="文章翻页">
       
-      <a class="post-nav-link post-nav-previous" href="https://fifteenbao.com/post/20251210iphone&#43;%E9%A3%9E%E4%B9%A6%E8%87%AA%E5%8A%A8%E5%8C%96%E8%AE%B0%E8%B4%A6/" rel="prev">
+      <a class="post-nav-link post-nav-previous" href="https://fifteenbao.com/post/20251206posthog-%E7%9A%84%E5%85%AC%E5%8F%B8%E6%89%8B%E5%86%8C/" rel="prev">
         <span class="post-nav-direction"><span class="post-nav-arrow" aria-hidden="true">←</span> 上一篇</span>
-        <span class="post-nav-title">iPhone &#43; 飞书自动化记账</span>
+        <span class="post-nav-title">PostHog 的公司手册</span>
       </a>
       
       
@@ -229,9 +238,13 @@ hugo new content content/post/test.md  //新建文章
     </main>
     <footer class="site-footer">
       <div>©2025-2026 fifteenbao</div>
-      <nav class="footer-social" aria-label="社交账号">
-        <a href="https://github.com/fifteenbao" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.instagram.com/fifteenbao" target="_blank" rel="noopener">Instagram</a>
+      <nav class="footer-social" aria-label="社交账号"><a href="https://github.com/fifteenbao" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/fifteenbao" target="_blank" rel="noopener">Instagram</a><a href="https://space.bilibili.com/8496141" target="_blank" rel="noopener">Bilibili</a><a href="https://www.behance.net/fifteenbao" target="_blank" rel="noopener">Behance</a><a href="https://xhslink.cn/o/6D0hdQxANMj" target="_blank" rel="noopener">小红书</a>
+          <span class="footer-social-qr">
+            <button type="button" class="footer-qr-trigger" aria-label="微信公众号二维码">微信公众号</button>
+            <span class="footer-qr-popover" role="tooltip">
+              <img src="/images/qrcode_for_gh_7e1d1017c95f_258.jpg" alt="微信公众号二维码" width="156" height="156" loading="lazy" decoding="async" />
+            </span>
+          </span>
       </nav>
     </footer>
   </body>

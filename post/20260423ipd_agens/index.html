@@ -27,7 +27,14 @@
     
   
   
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cluqcEgbt36b5gn/NnEFYjYI4xRWACPecb84A5&#43;I4XI=' &#39;sha256-0qsQn0KzshUJZ5AtDyqf&#43;jmbhErSCicEj7eDaea2vlk=&#39; https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; frame-src https:; connect-src 'self' ws: https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://cloudflareinsights.com https://static.cloudflareinsights.com; object-src 'none'; base-uri 'self'">
+  
+  
+    
+    
+      
+    
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cluqcEgbt36b5gn/NnEFYjYI4xRWACPecb84A5&#43;I4XI=' &#39;sha256-0qsQn0KzshUJZ5AtDyqf&#43;jmbhErSCicEj7eDaea2vlk=&#39; https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; media-src 'self' https://cdn.jsdelivr.net/gh/fifteenbao/picx-images-hosting@master/; frame-src https:; connect-src 'self' ws: https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://cloudflareinsights.com https://static.cloudflareinsights.com; object-src 'none'; base-uri 'self'">
   <script>(function(){var e,t,n,s=document.documentElement;try{e=localStorage.getItem("theme"),e!=="dark"&&e!=="light"&&(t=localStorage.getItem("dark"),e=t==="true"?"dark":t==="false"?"light":null)}catch{}n=e||"dark",s.dataset.theme=n,s.classList.toggle("dark",n==="dark")})()</script>
   
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-4BYTD0RBTY"></script>
@@ -45,7 +52,7 @@
   
   
   
-  <link rel="preload stylesheet" as="style" href="/css/site.min.80852fd1c98cf8aabc09edf4c73bf81d7fbe2546a230f050f617ded761236249.css" />
+  <link rel="preload stylesheet" as="style" href="/css/site.min.91476753902264f5d3c0347a84fbcb92a262e9357baa7ff8e8344294ea6bb634.css" />
   
   
 
@@ -93,7 +100,9 @@
     <nav class="header-links" id="site-navigation" aria-label="主导航">
       
       
+      
       <a href="/categories/">分类</a>
+      
       
       <a href="https://bot.fifteenbao.com/" target="_blank" rel="noopener">Lab</a>
       
@@ -333,6 +342,10 @@
 <hr>
 <h2 id="实际案例智能拳击硬件-cdcp">实际案例：智能拳击硬件 CDCP</h2>
 <p>智能拳击这个项目，简单来说就是做一个戴在手腕上的传感器，通过 IMU 捕捉出拳数据（类型、速度、力度），配合 APP 做训练分析和纠姿反馈。前期市场调研和 PRD 在过年之前已经做完，硬件选型和 APP 搭建也在 Claude 的协助下完成了。</p>
+<details class="boxing-demo">
+  <summary>附：2026.04 · XIAO nRF52840 + Edge Impulse 出拳识别与 App 联调实拍</summary>
+  <video controls playsinline preload="metadata" width="168" height="366" aria-label="智能拳击硬件实拍演示视频" src="https://cdn.jsdelivr.net/gh/fifteenbao/picx-images-hosting@master/blog/2026/0423-boxing/smart-boxing.mp4"></video>
+</details>
 <p>以下流程触发 <code>/cdcp-review</code> 后，CEO 制定执行方案，分发给各 C-Level 并行产出，COO 审核，Board 最终评分——全程未做人工修改。</p>
 <p>注：文中的所有文档（市场分析、技术可行性、财务模型、评审报告）均由 Agent 体系自动产出，未做任何修改。</p>
 <hr>
@@ -906,9 +919,13 @@
     </main>
     <footer class="site-footer">
       <div>©2025-2026 fifteenbao</div>
-      <nav class="footer-social" aria-label="社交账号">
-        <a href="https://github.com/fifteenbao" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.instagram.com/fifteenbao" target="_blank" rel="noopener">Instagram</a>
+      <nav class="footer-social" aria-label="社交账号"><a href="https://github.com/fifteenbao" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/fifteenbao" target="_blank" rel="noopener">Instagram</a><a href="https://space.bilibili.com/8496141" target="_blank" rel="noopener">Bilibili</a><a href="https://www.behance.net/fifteenbao" target="_blank" rel="noopener">Behance</a><a href="https://xhslink.cn/o/6D0hdQxANMj" target="_blank" rel="noopener">小红书</a>
+          <span class="footer-social-qr">
+            <button type="button" class="footer-qr-trigger" aria-label="微信公众号二维码">微信公众号</button>
+            <span class="footer-qr-popover" role="tooltip">
+              <img src="/images/qrcode_for_gh_7e1d1017c95f_258.jpg" alt="微信公众号二维码" width="156" height="156" loading="lazy" decoding="async" />
+            </span>
+          </span>
       </nav>
     </footer>
   </body>

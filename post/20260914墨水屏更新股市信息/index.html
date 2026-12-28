@@ -27,7 +27,14 @@
     
   
   
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cluqcEgbt36b5gn/NnEFYjYI4xRWACPecb84A5&#43;I4XI=' &#39;sha256-0qsQn0KzshUJZ5AtDyqf&#43;jmbhErSCicEj7eDaea2vlk=&#39; https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; frame-src https:; connect-src 'self' ws: https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://cloudflareinsights.com https://static.cloudflareinsights.com; object-src 'none'; base-uri 'self'">
+  
+  
+    
+    
+      
+    
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cluqcEgbt36b5gn/NnEFYjYI4xRWACPecb84A5&#43;I4XI=' &#39;sha256-0qsQn0KzshUJZ5AtDyqf&#43;jmbhErSCicEj7eDaea2vlk=&#39; https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; media-src 'self' https://cdn.jsdelivr.net/gh/fifteenbao/picx-images-hosting@master/; frame-src https:; connect-src 'self' ws: https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://cloudflareinsights.com https://static.cloudflareinsights.com; object-src 'none'; base-uri 'self'">
   <script>(function(){var e,t,n,s=document.documentElement;try{e=localStorage.getItem("theme"),e!=="dark"&&e!=="light"&&(t=localStorage.getItem("dark"),e=t==="true"?"dark":t==="false"?"light":null)}catch{}n=e||"dark",s.dataset.theme=n,s.classList.toggle("dark",n==="dark")})()</script>
   
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-4BYTD0RBTY"></script>
@@ -45,7 +52,7 @@
   
   
   
-  <link rel="preload stylesheet" as="style" href="/css/site.min.80852fd1c98cf8aabc09edf4c73bf81d7fbe2546a230f050f617ded761236249.css" />
+  <link rel="preload stylesheet" as="style" href="/css/site.min.91476753902264f5d3c0347a84fbcb92a262e9357baa7ff8e8344294ea6bb634.css" />
   
   
 
@@ -93,7 +100,9 @@
     <nav class="header-links" id="site-navigation" aria-label="主导航">
       
       
+      
       <a href="/categories/">分类</a>
+      
       
       <a href="https://bot.fifteenbao.com/" target="_blank" rel="noopener">Lab</a>
       
@@ -254,7 +263,7 @@
 	</tbody>
 </table>
 <h2 id="工作坊的作品">工作坊的作品</h2>
-<p><img src="https://fifteenbao.github.io/picx-images-hosting/eink.232mpitqd5.JPG" alt="获奖作品">
+<p><img src="https://img.fifteenbao.com/eink.232mpitqd5.JPG" alt="获奖作品">
 基于已有的数据信息，叫 Hermes 根据 taiwind CSS 设计框架设计了股市信息以及盈利情况，把html用seeed官方工具映射出来。墨水屏用的是 seeed 的 7.5inch 4阶灰度屏。
 得这个奖多少有投机取巧的成分，相当于找了个外包…… 奖品里面有个带摄像头的 ESP32 S3，准备参考 <a href="https://github.com/kaloyaan/reframe">reframe</a> 把它接个墨水屏改造成拍立得。可能未来真正值钱的是想法，基础设施搭建几句话就完成了……</p>
 <h2 id="后续的迭代">后续的迭代</h2>
@@ -311,7 +320,7 @@
 <h3 id="数据库的维护">数据库的维护</h3>
 <p>用飞书表格作为交易数据管理，每天自动拉取更新。由于涉及到持仓的敏感信息，页面公开访问,但持仓明细需要密钥(?k=)</p>
 <h2 id="最终效果展示">最终效果展示</h2>
-<p><img src="https://fifteenbao.github.io/picx-images-hosting/IMG_1658.26m8n9k9pf.webp" alt="最终效果展示"></p>
+<p><img src="https://img.fifteenbao.com/IMG_1658.26m8n9k9pf.webp" alt="最终效果展示"></p>
 <h2 id="更新-20260925">更新 20260925</h2>
 <p>最近调整了一下算法，每一个小时会自动推送QQ股市信息，顺便把信息集成在了网页上</p>
 <h3 id="网页版行情看板">网页版行情看板</h3>
@@ -372,9 +381,13 @@
     </main>
     <footer class="site-footer">
       <div>©2025-2026 fifteenbao</div>
-      <nav class="footer-social" aria-label="社交账号">
-        <a href="https://github.com/fifteenbao" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.instagram.com/fifteenbao" target="_blank" rel="noopener">Instagram</a>
+      <nav class="footer-social" aria-label="社交账号"><a href="https://github.com/fifteenbao" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/fifteenbao" target="_blank" rel="noopener">Instagram</a><a href="https://space.bilibili.com/8496141" target="_blank" rel="noopener">Bilibili</a><a href="https://www.behance.net/fifteenbao" target="_blank" rel="noopener">Behance</a><a href="https://xhslink.cn/o/6D0hdQxANMj" target="_blank" rel="noopener">小红书</a>
+          <span class="footer-social-qr">
+            <button type="button" class="footer-qr-trigger" aria-label="微信公众号二维码">微信公众号</button>
+            <span class="footer-qr-popover" role="tooltip">
+              <img src="/images/qrcode_for_gh_7e1d1017c95f_258.jpg" alt="微信公众号二维码" width="156" height="156" loading="lazy" decoding="async" />
+            </span>
+          </span>
       </nav>
     </footer>
   </body>
